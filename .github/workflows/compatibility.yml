@@ -23,6 +23,7 @@ jobs:
       - name: Check and build
         run: |
           moon version --all
+          moon update
           moon fmt --check
           moon check --target all
           moon build --target all
