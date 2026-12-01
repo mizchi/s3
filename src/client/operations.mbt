@@ -1,6 +1,6 @@
 ///|
-fn amz_date_now() -> String {
-  amz_date_now_ffi()
+fn amz_date_now() -> String raise {
+  amz_date_from_unix_seconds((@env.now() / 1000UL).reinterpret_as_int64())
 }
 
 ///|
@@ -15,7 +15,7 @@ async fn S3Client::ensure_client(
   match self.client {
     Some(c) => c
     None => {
-      let c = @http.Client::new(self.config.endpoint) catch {
+      let c = @http.Client(self.config.endpoint) catch {
         e => raise @s3.s3_error("S3 connection failed: \{e}")
       }
       self.client = Some(c)
@@ -48,7 +48,7 @@ async fn S3Client::signed_headers(
   key : String,
   query : String,
   payload_hash : String,
-) -> Map[String, String] {
+) -> Map[@http.CaseInsensitiveString, String] {
   let amz_date = amz_date_now()
   let host = extract_host(self.config.endpoint)
   let headers : Array[(String, String)] = [
@@ -65,11 +65,11 @@ async fn S3Client::signed_headers(
     payload_hash,
     amz_date,
   )
-  let result : Map[String, String] = {}
-  result["x-amz-content-sha256"] = payload_hash
-  result["x-amz-date"] = amz_date
-  result["authorization"] = auth
-  result
+  {
+    "x-amz-content-sha256": payload_hash,
+    "x-amz-date": amz_date,
+    "authorization": auth,
+  }
 }
 
 ///|
@@ -211,7 +211,7 @@ pub async fn S3Client::head_object(
     Some(s) => @string.parse_int64(s) catch { _ => 0L }
     None => 0L
   }
-  Some({ key, size })
+  Some({ key, size, })
 }
 
 ///|

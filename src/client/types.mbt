@@ -21,16 +21,17 @@ pub fn S3Config::new(
   access_key_id~ : String,
   secret_access_key~ : String,
 ) -> S3Config {
-  { endpoint, bucket, region, access_key_id, secret_access_key }
+  { endpoint, bucket, region, access_key_id, secret_access_key, }
 }
 
 ///|
 pub fn S3Client::new(config : S3Config) -> S3Client {
-  { config, client: None }
+  { config, client: None, }
 }
 
 ///|
+#derive(Show, Eq)
 pub struct S3Object {
   pub key : String
   pub size : Int64
-} derive(Show, Eq)
+}

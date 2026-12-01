@@ -1,11 +1,13 @@
 ///|
-pub async fn sha256_hex(data : Bytes) -> String {
-  sha256_hex_ffi(data).wait()
-}
-
-///|
-pub async fn hmac_sha256(key : Bytes, data : Bytes) -> Bytes {
-  hmac_sha256_ffi(key, data).wait()
+fn amz_date_from_unix_seconds(seconds : Int64) -> String raise {
+  let date = @time.unix(seconds, zone=@time.utc_zone)
+  let year = date.year().to_string().pad_start(4, '0')
+  let month = date.month().to_string().pad_start(2, '0')
+  let day = date.day().to_string().pad_start(2, '0')
+  let hour = date.hour().to_string().pad_start(2, '0')
+  let minute = date.minute().to_string().pad_start(2, '0')
+  let second = date.second().to_string().pad_start(2, '0')
+  "\{year}\{month}\{day}T\{hour}\{minute}\{second}Z"
 }
 
 ///|
@@ -56,7 +58,7 @@ pub async fn sign_request(
   let ds = date_stamp(amz_date)
   let credential_scope = "\{ds}/\{config.region}/s3/aws4_request"
   let sorted_headers = headers.copy()
-  sorted_headers.sort_by(fn(a, b) { a.0.compare(b.0) })
+  sorted_headers.sort_by(fn(a, b) { a.0.lexical_compare(b.0) })
   let canonical_headers = StringBuilder::new()
   let signed_header_names : Array[String] = []
   for pair in sorted_headers {
