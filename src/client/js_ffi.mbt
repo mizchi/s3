@@ -19,8 +19,11 @@ extern "js" fn hmac_sha256_ffi(
   #| }
 
 ///|
-extern "js" fn amz_date_now_ffi() -> String =
-  #| () => {
-  #|   const d = new Date();
-  #|   return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  #| }
+pub async fn sha256_hex(data : Bytes) -> String {
+  sha256_hex_ffi(data).wait()
+}
+
+///|
+pub async fn hmac_sha256(key : Bytes, data : Bytes) -> Bytes {
+  hmac_sha256_ffi(key, data).wait()
+}

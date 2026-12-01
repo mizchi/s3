@@ -1,5 +1,5 @@
 ///|
-fn string_index_of(haystack : String, needle : String, from : Int) -> Int {
+fn string_index_of(haystack : String, needle : String, from : Int32) -> Int32 {
   let h_len = haystack.length()
   let n_len = needle.length()
   if n_len == 0 {
@@ -58,7 +58,7 @@ pub fn parse_list_objects_v2(xml : String) -> Array[S3Object] {
     } else {
       0L
     }
-    results.push({ key: keys[i], size })
+    results.push({ key: keys[i], size, })
   }
   results
 }

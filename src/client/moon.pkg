@@ -1,23 +1,26 @@
 import {
-  "mizchi/s3" @s3,
-  "moonbitlang/async/http" @http,
-  "moonbitlang/async",
-  "moonbitlang/async/io" @io,
-  "moonbitlang/async/js_async" @js_async,
-  "moonbitlang/core/encoding/utf8" @utf8,
-  "moonbitlang/core/strconv" @strconv,
+  "mizchi/s3",
+  "moonbitlang/async/http",
+  "moonbitlang/async/io",
+  "moonbitlang/async/js_async",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/env",
   "moonbitlang/core/string",
+  "moonbitlang/x/crypto",
+  "moonbitlang/x/time",
 }
 
 import {
   "moonbitlang/async",
-} for "test"
+} for "wbtest"
 
 options(
   targets: {
     "js_ffi.mbt": [ "js" ],
+    "native_signing.mbt": [ "native" ],
     "operations.mbt": [ "js", "native" ],
     "signing.mbt": [ "js", "native" ],
+    "signing_wbtest.mbt": [ "js", "native" ],
     "types.mbt": [ "js", "native" ],
     "wasm_ffi.mbt": [ "wasm", "wasm-gc" ],
     "xml.mbt": [ "js", "native" ],
